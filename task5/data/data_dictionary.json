@@ -1,0 +1,10 @@
+{
+  "target": "churned",
+  "prediction_date": "2025-06-30",
+  "row_id": "record_id",
+  "entity_id": "customer_id",
+  "date_columns": [
+    "signup_date",
+    "last_activity_date"
+  ]
+}

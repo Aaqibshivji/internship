@@ -1,0 +1,7 @@
+experiment,kind,auc,accuracy
+"1. Honest features, clean split",clean,0.7183,0.6817
+2. + target proxy only,leak,0.9814,0.9713
+3. + future information only,leak,0.9706,0.8987
+4. + duplicates across split only,leak,0.8318,0.7601
+5. ALL THREE LEAKS (before fix),leak,0.9975,0.9895
+6. AFTER FIX (detector-guided),clean,0.7183,0.6817

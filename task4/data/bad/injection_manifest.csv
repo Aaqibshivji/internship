@@ -1,0 +1,28 @@
+table,column,problem,rows_affected
+customers,customer_id,duplicate primary key,5
+customers,email,email without @,20
+customers,age,impossible age,8
+customers,age,string in numeric column,6
+customers,country,inconsistent category,12
+customers,segment,unknown category,7
+customers,signup_date,future date,5
+customers,name,stray whitespace,6
+orders,order_id,duplicate primary key,5
+orders,customer_id,orphan customer_id,25
+orders,quantity,negative quantity,10
+orders,quantity,fractional quantity,8
+orders,unit_price,negative price,12
+orders,status,unknown status,9
+orders,order_date,wrong date format,10
+orders,product_category,unknown category,11
+orders,quantity,null explosion (~10% extra missing),2000
+orders,quantity x unit_price,"line total above 50,000",4
+products,product_id,duplicate primary key,4
+products,product_id,bad id pattern,6
+products,price,negative price,5
+products,stock,negative stock,7
+products,stock,fractional stock,5
+products,rating,rating above 5,6
+products,weight_kg,impossible weight,4
+products,category,unknown category,5
+products,product_name,empty name,3

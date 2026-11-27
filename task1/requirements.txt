@@ -1,0 +1,7 @@
+pandas
+polars
+duckdb
+pyarrow
+psutil
+numpy
+matplotlib

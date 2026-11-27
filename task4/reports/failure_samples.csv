@@ -1,0 +1,12 @@
+scenario,table,check,kind,severity,status,n_failed,n_rows,example,description
+raw,customers,customers.customer_id.unique,uniqueness,error,FAIL,498,5250,row 46: '1454'; row 47: '4055'; row 56: '4641',customer_id is unique (primary key)
+raw,customers,customers.name.clean_text,format,error,FAIL,317,5250,row 10: 'Fatima Khan '; row 12: 'Maria Garcia '; row 37: '  Zoya Malik ',name is non-empty with no leading/trailing spaces
+raw,customers,customers.email.valid_format,format,error,FAIL,118,5250,row 6: 'ahmed.ahmed2659example.com'; row 12: 'maria.garcia4361example.com'; row 35: 'ali.ali4200example.com',email looks like name@domain.tld
+raw,customers,customers.email.unique,uniqueness,error,FAIL,488,5250,row 46: 'liam.hussain1454example.com'; row 47: 'omar.hussain4055@example.com'; row 56: 'maria.garcia4641@example.com',email is unique per customer
+raw,customers,customers.age.is_number,type,error,FAIL,5206,5250,row 0: '66'; row 1: '67'; row 2: '55',age is numeric (no strings like 'twenty')
+clean,orders,orders.customer_id.exists_in_customers,referential,error,FAIL,203,20000,row 57: '9467'; row 265: '9399'; row 380: '9374',every order's customer_id exists in customers
+bad,customers,customers.customer_id.unique,uniqueness,error,FAIL,6,5000,row 0: '1578'; row 642: '1578'; row 668: '1578',customer_id is unique (primary key)
+bad,customers,customers.name.clean_text,format,error,FAIL,6,5000,row 39: '  Ali Khan '; row 110: '  Ali Khan '; row 122: '  Ali Khan ',name is non-empty with no leading/trailing spaces
+bad,customers,customers.email.valid_format,format,error,FAIL,20,5000,row 351: 'nobody.example.com'; row 647: 'nobody.example.com'; row 727: 'nobody.example.com',email looks like name@domain.tld
+bad,customers,customers.email.unique,uniqueness,error,FAIL,20,5000,row 351: 'nobody.example.com'; row 647: 'nobody.example.com'; row 727: 'nobody.example.com',email is unique per customer
+bad,customers,customers.age.is_number,type,error,FAIL,4824,5000,row 0: '66.0'; row 1: '67.0'; row 2: '55.0',age is numeric (no strings like 'twenty')

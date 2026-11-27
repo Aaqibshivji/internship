@@ -1,0 +1,6 @@
+kind,column,severity,score,evidence
+target_proxy,final_invoice_sent,CRITICAL,0.9699,alone it predicts the target with cross-validated AUC 0.970; name suggests it is recorded after the outcome
+target_proxy,last_activity_date,CRITICAL,0.9505,alone it predicts the target with cross-validated AUC 0.950
+future_information,last_activity_date,CRITICAL,0.4361,43.6% of values are dated after the prediction date 2025-06-30
+split_duplicates,(rows),CRITICAL,0.2543,25.4% of test rows have an identical copy (all feature values) in train
+split_duplicates,customer_id,CRITICAL,0.2543,25.4% of test rows belong to a customer_id that also appears in train
