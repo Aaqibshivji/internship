@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "customers": "561b8a25d5c4665d995995df8ebb9e6ffb8bf4f98dcfb1b2e3195f087e75f88c",
+    "orders": "c910e129b82b829d33887c90a8945813b12109d270b5870c9feb213f2e881b40",
+    "products": "38973ba65c5887170851f5b61d8cb834191cfc8e3b346a7b2d3149a9e9b1bddf",
+    "audit_log": "a86a7304086716ba2073568f97d1b696f07d8c9472095190d87171e023dff8d3"
+  },
+  "deterministic_rerun_identical": true
+}

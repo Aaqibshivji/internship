@@ -1,0 +1,16 @@
+operation,tool,time_s,peak_mem_mb
+1_read_csv,pandas,0.403,199
+1_read_csv,polars,0.075,268
+1_read_csv,duckdb,0.263,261
+2_filter_select,pandas,0.136,347
+2_filter_select,polars,0.023,54
+2_filter_select,duckdb,0.186,48
+3_groupby_agg,pandas,0.275,412
+3_groupby_agg,polars,0.023,93
+3_groupby_agg,duckdb,0.202,44
+4_join_agg,pandas,0.258,399
+4_join_agg,polars,0.034,129
+4_join_agg,duckdb,0.201,44
+5_sort,pandas,1.085,480
+5_sort,polars,0.191,585
+5_sort,duckdb,0.583,379

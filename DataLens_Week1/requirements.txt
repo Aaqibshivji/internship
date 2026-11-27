@@ -1,0 +1,11 @@
+duckdb
+matplotlib
+numpy
+pandas
+pandera
+polars
+psutil
+pyarrow
+pytest
+scikit-learn
+scipy

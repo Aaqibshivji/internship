@@ -1,0 +1,5 @@
+{
+  "target_proxy": "final_invoice_sent",
+  "future_information": "last_activity_date",
+  "duplicates_across_split": "customer_id / identical rows in train and test"
+}

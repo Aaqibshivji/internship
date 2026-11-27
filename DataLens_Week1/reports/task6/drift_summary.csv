@@ -1,0 +1,17 @@
+batch,column,type,psi,ks_stat,ks_p,wasserstein_norm,null_ref,null_cur,unseen_share,severity,reasons
+batch_ok,age,numeric,0.0017,0.0122,0.5866,0.0183,0.0,0.0,0.0,NONE,
+batch_ok,income,numeric,0.0041,0.0237,0.022,0.0399,0.0,0.0,0.0,NONE,
+batch_ok,tenure_months,numeric,0.0028,0.0078,0.9645,0.0109,0.0,0.0,0.0,NONE,
+batch_ok,num_orders,numeric,0.0017,0.0081,0.9512,0.0207,0.0,0.0,0.0,NONE,
+batch_ok,avg_basket,numeric,0.0007,0.0087,0.9199,0.0122,0.0,0.0,0.0,NONE,
+batch_ok,country,categorical,0.0011,,,,0.0,0.0,0.0,NONE,
+batch_ok,device,categorical,0.0004,,,,0.0,0.0,0.0,NONE,
+batch_ok,plan,categorical,0.0002,,,,0.0,0.0,0.0,NONE,
+batch_shifted,age,numeric,0.0113,0.0437,0.0,0.1014,0.0,0.0,0.0,NONE,
+batch_shifted,income,numeric,0.348,0.2406,0.0,0.6569,0.0,0.0,0.0,SEVERE,PSI 0.348; KS D=0.241
+batch_shifted,tenure_months,numeric,0.0016,0.009,0.9367,0.0097,0.0,0.1434,0.0,SEVERE,missing 0.0% -> 14.3%
+batch_shifted,num_orders,numeric,0.3169,0.163,0.0,0.5279,0.0,0.0,0.0,SEVERE,PSI 0.317; KS D=0.163
+batch_shifted,avg_basket,numeric,0.0025,0.0203,0.0742,0.0175,0.0,0.0,0.0,NONE,
+batch_shifted,country,categorical,0.3855,,,,0.0,0.0,0.0596,SEVERE,PSI 0.386; 6.0% unseen categories
+batch_shifted,device,categorical,0.1653,,,,0.0,0.0,0.0,MODERATE,PSI 0.165
+batch_shifted,plan,categorical,0.0014,,,,0.0,0.0,0.0,NONE,

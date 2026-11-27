@@ -1,0 +1,14 @@
+{
+  "must_flag": [
+    "income",
+    "num_orders",
+    "tenure_months",
+    "country",
+    "device"
+  ],
+  "must_not_flag": [
+    "age",
+    "avg_basket",
+    "plan"
+  ]
+}

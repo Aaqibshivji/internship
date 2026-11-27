@@ -1,0 +1,49 @@
+scenario,table,check,kind,severity,status,n_failed,n_rows,example,description
+clean,customers,customers.customer_id.not_null,completeness,error,PASS,0,5000,,customer_id is never missing
+clean,customers,customers.customer_id.is_number,type,error,PASS,0,5000,,customer_id is numeric (no strings)
+clean,customers,customers.customer_id.unique,uniqueness,error,PASS,0,5000,,customer_id is unique (primary key)
+clean,customers,customers.customer_id.positive,range,error,PASS,0,5000,,customer_id >= 1
+clean,customers,customers.name.clean_text,format,error,PASS,0,5000,,name is non-empty with no leading/trailing spaces
+clean,customers,customers.email.valid_format,format,error,PASS,0,5000,,email looks like name@domain.tld
+clean,customers,customers.email.unique,uniqueness,error,PASS,0,5000,,email is unique per customer
+clean,customers,customers.email.null_rate,completeness,error,PASS,0,5000,,at most 10% of emails missing
+clean,customers,customers.age.is_number,type,error,PASS,0,5000,,age is numeric (no strings like 'twenty')
+clean,customers,customers.age.range_18_100,range,error,PASS,0,5000,,age between 18 and 100
+clean,customers,customers.age.null_rate,completeness,error,PASS,0,5000,,at most 10% of ages missing
+clean,customers,customers.country.allowed_values,domain,error,PASS,0,5000,,"country is one of ['United States', 'United Kingdom', 'Pakistan', 'Germany', 'India', 'Canada']"
+clean,customers,customers.segment.allowed_values,domain,error,PASS,0,5000,,"segment is one of ['bronze', 'silver', 'gold']"
+clean,customers,customers.signup_date.iso_format,format,error,PASS,0,5000,,signup_date is a real YYYY-MM-DD date
+clean,customers,customers.signup_date.business_window,business,error,PASS,0,5000,,signup between 2020-01-01 and the reference date (no future signups)
+clean,customers,customers.signup_date.null_rate,completeness,error,PASS,0,5000,,at most 5% of signup dates missing
+clean,orders,orders.order_id.not_null,completeness,error,PASS,0,20000,,order_id is never missing
+clean,orders,orders.order_id.unique,uniqueness,error,PASS,0,20000,,order_id is unique (primary key)
+clean,orders,orders.customer_id.exists_in_customers,referential,error,FAIL,203,20000,row 57: '9467'; row 265: '9399'; row 380: '9374',every order's customer_id exists in customers
+clean,orders,orders.product_category.allowed_values,domain,error,PASS,0,20000,,"category is one of ['Electronics', 'Fashion', 'Home', 'Toys', 'Grocery']"
+clean,orders,orders.product_category.exists_in_products,referential,error,PASS,0,20000,,order category exists in products.category
+clean,orders,orders.quantity.is_number,type,error,PASS,0,20000,,quantity is numeric
+clean,orders,orders.quantity.integer_valued,type,error,PASS,0,20000,,quantity is a whole number
+clean,orders,orders.quantity.range_1_100,range,error,PASS,0,20000,,quantity between 1 and 100
+clean,orders,orders.quantity.null_rate,completeness,error,PASS,0,20000,,at most 10% of quantities missing
+clean,orders,orders.unit_price.is_number,type,error,PASS,0,20000,,unit_price is numeric
+clean,orders,orders.unit_price.range_0_10000,range,error,PASS,0,20000,,"unit_price > 0 and <= 10,000"
+clean,orders,orders.unit_price.null_rate,completeness,error,PASS,0,20000,,at most 10% of prices missing
+clean,orders,orders.status.allowed_values,domain,error,PASS,0,20000,,"status is one of ['pending', 'shipped', 'delivered', 'cancelled']"
+clean,orders,orders.order_date.iso_format,format,error,PASS,0,20000,,order_date is a real YYYY-MM-DD date
+clean,orders,orders.order_date.business_window,business,error,PASS,0,20000,,orders between 2023-01-01 and the reference date (no future orders)
+clean,orders,orders.order_date.null_rate,completeness,error,PASS,0,20000,,at most 5% of order dates missing
+clean,orders,orders.quantity.line_total_max,business,error,PASS,0,20000,,"quantity x unit_price <= 50,000 per order line"
+clean,orders,orders.order_date.not_before_signup,business,warn,WARN,3735,20000,row 2: '2023-11-09'; row 3: '2024-05-14'; row 15: '2023-06-07',order is not dated before the customer signed up (WARNING only)
+clean,products,products.product_id.not_null,completeness,error,PASS,0,1000,,product_id is never missing
+clean,products,products.product_id.unique,uniqueness,error,PASS,0,1000,,product_id is unique (primary key)
+clean,products,products.product_id.pattern,format,error,PASS,0,1000,,product_id looks like P0000
+clean,products,products.product_name.clean_text,format,error,PASS,0,1000,,product_name is non-empty with no stray spaces
+clean,products,products.category.allowed_values,domain,error,PASS,0,1000,,"category is one of ['Electronics', 'Fashion', 'Home', 'Toys', 'Grocery']"
+clean,products,products.price.is_number,type,error,PASS,0,1000,,price is numeric (no '$' strings)
+clean,products,products.price.range_0_10000,range,error,PASS,0,1000,,"price > 0 and <= 10,000"
+clean,products,products.price.null_rate,completeness,error,PASS,0,1000,,at most 10% of prices missing
+clean,products,products.stock.integer_valued,type,error,PASS,0,1000,,stock is a whole number
+clean,products,products.stock.non_negative,range,error,PASS,0,1000,,stock >= 0
+clean,products,products.rating.range_1_5,range,error,PASS,0,1000,,rating between 1 and 5
+clean,products,products.rating.one_decimal,format,error,PASS,0,1000,,rating has at most one decimal place
+clean,products,products.rating.null_rate,completeness,error,PASS,0,1000,,at most 10% of ratings missing
+clean,products,products.weight_kg.range_0_50,range,error,PASS,0,1000,,weight > 0 and <= 50 kg

@@ -1,0 +1,4 @@
+dataset,rows_in,rows_out,rows_dropped,rows_altered,cells_changed,nulls_introduced
+customers,5250,5000,250,4596,7283,380
+orders,20300,20000,300,18829,35419,1900
+products,1040,1000,40,632,877,94

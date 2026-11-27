@@ -1,0 +1,49 @@
+scenario,table,check,kind,severity,status,n_failed,n_rows,example,description
+raw,customers,customers.customer_id.not_null,completeness,error,PASS,0,5250,,customer_id is never missing
+raw,customers,customers.customer_id.is_number,type,error,PASS,0,5250,,customer_id is numeric (no strings)
+raw,customers,customers.customer_id.unique,uniqueness,error,FAIL,498,5250,row 46: '1454'; row 47: '4055'; row 56: '4641',customer_id is unique (primary key)
+raw,customers,customers.customer_id.positive,range,error,PASS,0,5250,,customer_id >= 1
+raw,customers,customers.name.clean_text,format,error,FAIL,317,5250,row 10: 'Fatima Khan '; row 12: 'Maria Garcia '; row 37: '  Zoya Malik ',name is non-empty with no leading/trailing spaces
+raw,customers,customers.email.valid_format,format,error,FAIL,118,5250,row 6: 'ahmed.ahmed2659example.com'; row 12: 'maria.garcia4361example.com'; row 35: 'ali.ali4200example.com',email looks like name@domain.tld
+raw,customers,customers.email.unique,uniqueness,error,FAIL,488,5250,row 46: 'liam.hussain1454example.com'; row 47: 'omar.hussain4055@example.com'; row 56: 'maria.garcia4641@example.com',email is unique per customer
+raw,customers,customers.email.null_rate,completeness,error,PASS,0,5250,,at most 10% of emails missing
+raw,customers,customers.age.is_number,type,error,FAIL,5206,5250,row 0: '66'; row 1: '67'; row 2: '55',age is numeric (no strings like 'twenty')
+raw,customers,customers.age.range_18_100,range,error,FAIL,286,5250,row 22: 'unknown'; row 62: '-1'; row 109: '-5',age between 18 and 100
+raw,customers,customers.age.null_rate,completeness,error,PASS,0,5250,,at most 10% of ages missing
+raw,customers,customers.country.allowed_values,domain,error,FAIL,1609,5250,row 10: 'United States of America'; row 20: 'IND'; row 21: 'IND',"country is one of ['United States', 'United Kingdom', 'Pakistan', 'Germany', 'India', 'Canada']"
+raw,customers,customers.segment.allowed_values,domain,error,FAIL,450,5250,row 4: '  gold '; row 6: '  gold '; row 15: '  gold ',"segment is one of ['bronze', 'silver', 'gold']"
+raw,customers,customers.signup_date.iso_format,format,error,FAIL,3905,5250,"row 1: '28/02/2025'; row 3: '2021/05/21'; row 5: 'Jan 10, 2025'",signup_date is a real YYYY-MM-DD date
+raw,customers,customers.signup_date.business_window,business,error,FAIL,3950,5250,"row 1: '28/02/2025'; row 3: '2021/05/21'; row 5: 'Jan 10, 2025'",signup between 2020-01-01 and the reference date (no future signups)
+raw,customers,customers.signup_date.null_rate,completeness,error,PASS,0,5250,,at most 5% of signup dates missing
+raw,orders,orders.order_id.not_null,completeness,error,PASS,0,20300,,order_id is never missing
+raw,orders,orders.order_id.unique,uniqueness,error,FAIL,600,20300,row 3: '13126'; row 55: '19279'; row 103: '4729',order_id is unique (primary key)
+raw,orders,orders.customer_id.exists_in_customers,referential,error,FAIL,204,20300,row 57: '9467'; row 265: '9399'; row 380: '9374',every order's customer_id exists in customers
+raw,orders,orders.product_category.allowed_values,domain,error,FAIL,7083,20300,row 0: 'fashion'; row 1: 'Home & Garden'; row 2: 'Toy',"category is one of ['Electronics', 'Fashion', 'Home', 'Toys', 'Grocery']"
+raw,orders,orders.product_category.exists_in_products,referential,error,FAIL,3490,20300,row 4: 'GROCERY'; row 7: 'GROCERY'; row 9: 'elec',order category exists in products.category
+raw,orders,orders.quantity.is_number,type,error,FAIL,20105,20300,row 0: '7'; row 1: '2'; row 2: '8',quantity is numeric
+raw,orders,orders.quantity.integer_valued,type,error,FAIL,418,20300,row 19: 'one'; row 21: 'five'; row 24: 'one',quantity is a whole number
+raw,orders,orders.quantity.range_1_100,range,error,FAIL,977,20300,row 19: 'one'; row 21: 'five'; row 24: 'one',quantity between 1 and 100
+raw,orders,orders.quantity.null_rate,completeness,error,PASS,0,20300,,at most 10% of quantities missing
+raw,orders,orders.unit_price.is_number,type,error,FAIL,20090,20300,row 0: '$195.51'; row 1: '384.84'; row 2: '30.22',unit_price is numeric
+raw,orders,orders.unit_price.range_0_10000,range,error,FAIL,4607,20300,row 0: '$195.51'; row 9: '$463.61'; row 10: '$122.90',"unit_price > 0 and <= 10,000"
+raw,orders,orders.unit_price.null_rate,completeness,error,PASS,0,20300,,at most 10% of prices missing
+raw,orders,orders.status.allowed_values,domain,error,FAIL,7004,20300,row 3: 'canceled'; row 6: 'Delivered'; row 8: 'shiped',"status is one of ['pending', 'shipped', 'delivered', 'cancelled']"
+raw,orders,orders.order_date.iso_format,format,error,FAIL,15135,20300,"row 0: '2025/02/18'; row 1: '29/01/2024'; row 2: 'Nov 09, 2023'",order_date is a real YYYY-MM-DD date
+raw,orders,orders.order_date.business_window,business,error,FAIL,15343,20300,"row 0: '2025/02/18'; row 1: '29/01/2024'; row 2: 'Nov 09, 2023'",orders between 2023-01-01 and the reference date (no future orders)
+raw,orders,orders.order_date.null_rate,completeness,error,PASS,0,20300,,at most 5% of order dates missing
+raw,orders,orders.quantity.line_total_max,business,error,FAIL,141,20300,row 30: '9999'; row 79: '9999'; row 300: '9999',"quantity x unit_price <= 50,000 per order line"
+raw,orders,orders.order_date.not_before_signup,business,warn,WARN,267,20300,row 37: '2023-04-10'; row 132: '2023-06-09'; row 160: '2024-02-10',order is not dated before the customer signed up (WARNING only)
+raw,products,products.product_id.not_null,completeness,error,PASS,0,1040,,product_id is never missing
+raw,products,products.product_id.unique,uniqueness,error,FAIL,80,1040,row 16: 'P0182'; row 45: 'P0331'; row 48: 'P0606',product_id is unique (primary key)
+raw,products,products.product_id.pattern,format,error,PASS,0,1040,,product_id looks like P0000
+raw,products,products.product_name.clean_text,format,error,FAIL,47,1040,row 4: '  Pro Blender '; row 18: '  Classic Speaker '; row 60: 'Classic Jacket ',product_name is non-empty with no stray spaces
+raw,products,products.category.allowed_values,domain,error,FAIL,371,1040,row 0: 'grocery'; row 1: 'toys'; row 2: 'home',"category is one of ['Electronics', 'Fashion', 'Home', 'Toys', 'Grocery']"
+raw,products,products.price.is_number,type,error,FAIL,191,1040,row 0: '$850.70'; row 2: '$193.38'; row 11: '$872.73',price is numeric (no '$' strings)
+raw,products,products.price.range_0_10000,range,error,FAIL,198,1040,row 0: '$850.70'; row 2: '$193.38'; row 11: '$872.73',"price > 0 and <= 10,000"
+raw,products,products.price.null_rate,completeness,error,PASS,0,1040,,at most 10% of prices missing
+raw,products,products.stock.integer_valued,type,error,FAIL,86,1040,row 28: 'ten'; row 45: '363 pcs'; row 48: 'ten',stock is a whole number
+raw,products,products.stock.non_negative,range,error,FAIL,110,1040,row 1: '-46'; row 28: 'ten'; row 38: '-29',stock >= 0
+raw,products,products.rating.range_1_5,range,error,FAIL,42,1040,row 27: '50.0'; row 85: ''; row 117: '',rating between 1 and 5
+raw,products,products.rating.one_decimal,format,error,FAIL,22,1040,row 85: ''; row 117: ''; row 125: '',rating has at most one decimal place
+raw,products,products.rating.null_rate,completeness,error,PASS,0,1040,,at most 10% of ratings missing
+raw,products,products.weight_kg.range_0_50,range,error,FAIL,49,1040,row 13: '4.26 kg'; row 19: '0.0'; row 27: '0.0',weight > 0 and <= 50 kg

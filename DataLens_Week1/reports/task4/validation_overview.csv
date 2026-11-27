@@ -1,0 +1,5 @@
+scenario,expected,actual,checks,passed,failed,warned,violations,rows,pandas_engine_agrees
+raw,FAIL,FAIL,48,14,33,1,113220,26590,True
+clean,FAIL,FAIL,48,46,1,1,203,26000,True
+fixed,PASS,PASS,48,47,0,1,0,25797,True
+bad,FAIL,FAIL,48,18,29,1,7748,25797,True
