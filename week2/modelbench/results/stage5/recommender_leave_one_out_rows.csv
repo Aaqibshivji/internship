@@ -1,0 +1,66 @@
+dataset,method,rank,regret,top3
+breast_cancer,kNN meta-features (k=1),4.0,0.0070485949386741575,0.0
+breast_cancer,kNN meta-features (k=3),4.0,0.0070485949386741575,0.0
+breast_cancer,kNN meta-features (k=5),6.0,0.02460798012730958,0.0
+breast_cancer,always overall best,6.0,0.02460798012730958,0.0
+breast_cancer,random (expected),4.5,0.019109998447446097,0.375
+circles,kNN meta-features (k=1),3.0,0.0050000000000000044,1.0
+circles,kNN meta-features (k=3),3.0,0.0050000000000000044,1.0
+circles,kNN meta-features (k=5),2.0,0.0009999999999998899,1.0
+circles,always overall best,6.0,0.016999999999999904,0.0
+circles,random (expected),4.5,0.06925000000000003,0.375
+digits,kNN meta-features (k=1),2.0,0.005012380068090128,1.0
+digits,kNN meta-features (k=3),2.0,0.005012380068090128,1.0
+digits,kNN meta-features (k=5),2.0,0.005012380068090128,1.0
+digits,always overall best,4.0,0.010015475085112802,0.0
+digits,random (expected),4.5,0.03311068554627039,0.375
+imbalanced_70_30,kNN meta-features (k=1),1.0,0.0,1.0
+imbalanced_70_30,kNN meta-features (k=3),1.0,0.0,1.0
+imbalanced_70_30,kNN meta-features (k=5),3.0,0.0015000000000000568,1.0
+imbalanced_70_30,always overall best,3.0,0.0015000000000000568,1.0
+imbalanced_70_30,random (expected),4.5,0.014437500000000103,0.375
+iris,kNN meta-features (k=1),6.5,0.013333333333333308,0.0
+iris,kNN meta-features (k=3),6.5,0.013333333333333308,0.0
+iris,kNN meta-features (k=5),6.5,0.013333333333333308,0.0
+iris,always overall best,6.5,0.013333333333333308,0.0
+iris,random (expected),4.5,0.008333333333333304,0.25
+linear_easy,kNN meta-features (k=1),3.0,0.02000000000000013,1.0
+linear_easy,kNN meta-features (k=3),3.0,0.02000000000000013,1.0
+linear_easy,kNN meta-features (k=5),3.0,0.02000000000000013,1.0
+linear_easy,always overall best,3.0,0.02000000000000013,1.0
+linear_easy,random (expected),4.5,0.03925000000000001,0.375
+many_irrelevant,kNN meta-features (k=1),6.0,0.05500000000000005,0.0
+many_irrelevant,kNN meta-features (k=3),6.0,0.05500000000000005,0.0
+many_irrelevant,kNN meta-features (k=5),6.0,0.05500000000000005,0.0
+many_irrelevant,always overall best,6.0,0.05500000000000005,0.0
+many_irrelevant,random (expected),4.5,0.04812499999999997,0.375
+moons,kNN meta-features (k=1),3.0,0.007000000000000006,1.0
+moons,kNN meta-features (k=3),3.0,0.007000000000000006,1.0
+moons,kNN meta-features (k=5),3.0,0.007000000000000006,1.0
+moons,always overall best,4.5,0.009000000000000008,0.0
+moons,random (expected),4.5,0.027874999999999983,0.375
+multiclass_5,kNN meta-features (k=1),3.0,0.043333333333333446,1.0
+multiclass_5,kNN meta-features (k=3),1.0,0.0,1.0
+multiclass_5,kNN meta-features (k=5),1.0,0.0,1.0
+multiclass_5,always overall best,4.0,0.05266666666666664,0.0
+multiclass_5,random (expected),4.5,0.07991666666666664,0.375
+noisy_linear,kNN meta-features (k=1),3.0,0.02733333333333332,1.0
+noisy_linear,kNN meta-features (k=3),2.0,0.006666666666666599,1.0
+noisy_linear,kNN meta-features (k=5),2.0,0.006666666666666599,1.0
+noisy_linear,always overall best,3.0,0.02733333333333332,1.0
+noisy_linear,random (expected),4.5,0.050249999999999906,0.375
+small_n,kNN meta-features (k=1),5.5,0.07499999999999996,0.0
+small_n,kNN meta-features (k=3),5.5,0.07499999999999996,0.0
+small_n,kNN meta-features (k=5),1.0,0.0,1.0
+small_n,always overall best,5.5,0.07499999999999996,0.0
+small_n,random (expected),4.5,0.06874999999999998,0.375
+wine,kNN meta-features (k=1),3.5,0.01126984126984143,0.0
+wine,kNN meta-features (k=3),6.0,0.016825396825396965,0.0
+wine,kNN meta-features (k=5),2.0,0.005714285714285672,1.0
+wine,always overall best,2.0,0.005714285714285672,1.0
+wine,random (expected),4.5,0.02323412698412708,0.25
+xor_8d,kNN meta-features (k=1),3.0,0.02100000000000013,1.0
+xor_8d,kNN meta-features (k=3),3.0,0.02100000000000013,1.0
+xor_8d,kNN meta-features (k=5),3.0,0.02100000000000013,1.0
+xor_8d,always overall best,3.0,0.02100000000000013,1.0
+xor_8d,random (expected),4.5,0.1751250000000001,0.375

@@ -1,0 +1,17 @@
+{
+  "config": {
+    "seed": 42,
+    "outer_splits": 5,
+    "outer_repeats": 1,
+    "inner_splits": 3,
+    "budget": 6,
+    "tuning_metric": "accuracy",
+    "datasets": "all",
+    "algorithms": "all"
+  },
+  "started": "2026-12-04T11:19:00",
+  "python": "3.12.10",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6"
+}

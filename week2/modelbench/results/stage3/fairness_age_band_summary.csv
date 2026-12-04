@@ -1,0 +1,4 @@
+method,demographic_parity_diff,equalized_odds_diff,accuracy,balanced_accuracy
+baseline (one global threshold),0.4179704442726996,0.3662305922944221,0.675,0.6894821678692682
+ThresholdOptimizer: equalized odds,0.02222858783654752,0.09137230599738344,0.5964,0.5886820079437227
+ThresholdOptimizer: demographic parity,0.04038398393117443,0.15346095177087765,0.607,0.6397725318562173

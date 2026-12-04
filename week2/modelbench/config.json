@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "outer_splits": 5,
+  "outer_repeats": 1,
+  "inner_splits": 3,
+  "budget": 6,
+  "tuning_metric": "accuracy",
+  "datasets": "all",
+  "algorithms": "all"
+}
