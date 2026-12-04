@@ -1,5 +1,5 @@
 # ModelBench: a statistically rigorous algorithm comparison suite
-
+app:https://internship-c7p3dmpdcovhmvuq7eblfm.streamlit.app/
 Fair comparison of classical ML algorithms across many datasets, with conclusions backed by statistics
 (Week 2 project, Code Room Hub ML internship). **All 5 stages done (runner, statistics, imbalance/calibration/slices/fairness, leaderboard/MLflow/Docker/CI, learning curves/recommender/limitations).**
 
