@@ -1,0 +1,6 @@
+step,test_rmse,gain_vs_prev
+1. Dummy (mean),1.1449,
+2. Linear regression,0.7456,0.3993
+3. Single tree (depth 8),0.6497,0.0959
+4. Random forest,0.504,0.1457
+5. HistGB default,0.4642,0.0397
