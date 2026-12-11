@@ -1,0 +1,43 @@
+{
+  "feature_columns": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude",
+    "rooms_per_person",
+    "bedroom_ratio",
+    "pop_per_room",
+    "income_per_room",
+    "income_per_occup",
+    "inc_x_age",
+    "inc_x_rooms",
+    "lat_x_lon",
+    "age_x_rooms",
+    "inc_x_occup",
+    "dist_la",
+    "dist_sf",
+    "dist_sd",
+    "dist_sj",
+    "dist_nearest_city",
+    "dist_coast_proxy",
+    "rot_45_x",
+    "rot_45_y",
+    "log_pop",
+    "log_occup",
+    "log_inc",
+    "sqrt_rooms",
+    "inc_sq"
+  ],
+  "groups": [
+    "ratios",
+    "interactions",
+    "geo",
+    "transforms"
+  ],
+  "test_rmse": 0.41037671760678124,
+  "target_unit": "100k USD"
+}
