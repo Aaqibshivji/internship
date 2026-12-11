@@ -1,0 +1,54 @@
+{
+  "xgboost": {
+    "cv_rmse": 0.43033542984524314,
+    "test_rmse": 0.41489039932590177,
+    "train_s": 10.377406120300293,
+    "infer_ms_per_1000": 29.163415499851908,
+    "tune_min": 39.72028232018153,
+    "n_estimators": 1304,
+    "n_pruned": 33,
+    "params": {
+      "learning_rate": 0.053998884600913157,
+      "max_depth": 5,
+      "min_child_weight": 3.3373191816420102,
+      "subsample": 0.7988136380186583,
+      "colsample_bytree": 0.5323579656636692,
+      "reg_lambda": 0.13513845547917072,
+      "reg_alpha": 2.172744377039727
+    }
+  },
+  "lightgbm": {
+    "cv_rmse": 0.4284509123705291,
+    "test_rmse": 0.4136801718271841,
+    "train_s": 5.681006669998169,
+    "infer_ms_per_1000": 107.48332000002847,
+    "tune_min": 24.76606463988622,
+    "n_estimators": 1501,
+    "n_pruned": 38,
+    "params": {
+      "learning_rate": 0.0529923246384554,
+      "num_leaves": 17,
+      "min_child_samples": 5,
+      "subsample": 0.8924094323935902,
+      "colsample_bytree": 0.8249827817035724,
+      "reg_lambda": 0.38012971450533756,
+      "reg_alpha": 0.20832044644803283
+    }
+  },
+  "catboost": {
+    "cv_rmse": 0.42656777121292405,
+    "test_rmse": 0.41037671760678124,
+    "train_s": 63.28086876869202,
+    "infer_ms_per_1000": 4.905303499981528,
+    "tune_min": 40.3985321521759,
+    "n_estimators": 1648,
+    "n_pruned": 8,
+    "params": {
+      "learning_rate": 0.05756278270209957,
+      "depth": 8,
+      "l2_leaf_reg": 4.732937628324403,
+      "random_strength": 0.9486320067187527,
+      "bagging_temperature": 0.0580551247289528
+    }
+  }
+}
