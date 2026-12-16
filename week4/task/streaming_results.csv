@@ -1,0 +1,10 @@
+quantile,type,episodes_caught,mean_delay_events,false_alarms_per_1000
+0.98,amount_spike,10/10,1.1,24.14
+0.98,rapid_fire,10/10,1.0,24.14
+0.98,location_jump,10/10,1.0,24.14
+0.99,amount_spike,10/10,1.1,11.56
+0.99,rapid_fire,10/10,1.0,11.56
+0.99,location_jump,10/10,1.0,11.56
+1.0,amount_spike,10/10,6.4,0.66
+1.0,rapid_fire,10/10,1.0,0.66
+1.0,location_jump,10/10,1.0,0.66

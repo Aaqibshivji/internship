@@ -1,0 +1,7 @@
+detector,period,false_alarms_per_1000,episodes_caught,anomaly_recall
+static,before_drift,28.689,12/12,1.0
+static,during_drift,113.699,4/4,1.0
+static,after_drift,261.945,14/14,1.0
+adaptive,before_drift,10.143,12/12,0.971
+adaptive,during_drift,12.671,4/4,0.838
+adaptive,after_drift,10.751,14/14,0.839

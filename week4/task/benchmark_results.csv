@@ -1,0 +1,31 @@
+dataset,detector,pr_auc,pr_low,pr_high,p_at_k,pk_low,pk_high
+2_annthyroid,RobustZ (statistical),0.559,0.515,0.6,0.5,0.467,0.54
+2_annthyroid,kNN (distance),0.225,0.197,0.256,0.311,0.272,0.349
+2_annthyroid,LOF (density),0.181,0.158,0.212,0.225,0.193,0.262
+2_annthyroid,IsolationForest,0.289,0.252,0.33,0.318,0.283,0.353
+2_annthyroid,OneClassSVM (boundary),0.154,0.13,0.181,0.24,0.208,0.275
+2_annthyroid,PCA (reconstruction),0.069,0.062,0.077,0.039,0.022,0.054
+6_cardio,RobustZ (statistical),0.547,0.478,0.614,0.5,0.425,0.551
+6_cardio,kNN (distance),0.366,0.302,0.44,0.341,0.276,0.404
+6_cardio,LOF (density),0.168,0.128,0.221,0.17,0.115,0.231
+6_cardio,IsolationForest,0.568,0.5,0.64,0.506,0.44,0.568
+6_cardio,OneClassSVM (boundary),0.407,0.348,0.486,0.392,0.314,0.452
+6_cardio,PCA (reconstruction),0.268,0.212,0.335,0.318,0.243,0.381
+23_mammography,RobustZ (statistical),0.04,0.034,0.046,0.008,0.0,0.02
+23_mammography,kNN (distance),0.168,0.13,0.219,0.242,0.189,0.291
+23_mammography,LOF (density),0.112,0.086,0.143,0.215,0.169,0.263
+23_mammography,IsolationForest,0.206,0.161,0.26,0.238,0.187,0.287
+23_mammography,OneClassSVM (boundary),0.183,0.141,0.238,0.281,0.226,0.33
+23_mammography,PCA (reconstruction),0.105,0.071,0.147,0.131,0.095,0.174
+31_satimage-2,RobustZ (statistical),0.793,0.709,0.86,0.761,0.662,0.829
+31_satimage-2,kNN (distance),0.402,0.295,0.509,0.394,0.285,0.494
+31_satimage-2,LOF (density),0.023,0.014,0.043,0.07,0.014,0.13
+31_satimage-2,IsolationForest,0.924,0.861,0.97,0.873,0.815,0.942
+31_satimage-2,OneClassSVM (boundary),0.923,0.861,0.968,0.859,0.779,0.926
+31_satimage-2,PCA (reconstruction),0.22,0.132,0.33,0.239,0.151,0.34
+38_thyroid,RobustZ (statistical),0.799,0.707,0.867,0.731,0.645,0.805
+38_thyroid,kNN (distance),0.343,0.268,0.436,0.301,0.215,0.405
+38_thyroid,LOF (density),0.115,0.075,0.186,0.161,0.098,0.248
+38_thyroid,IsolationForest,0.524,0.426,0.626,0.527,0.436,0.621
+38_thyroid,OneClassSVM (boundary),0.248,0.189,0.337,0.29,0.205,0.387
+38_thyroid,PCA (reconstruction),0.03,0.023,0.044,0.022,0.0,0.059

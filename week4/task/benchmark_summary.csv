@@ -1,0 +1,7 @@
+detector,pr_auc,p_at_k,mean_rank
+IsolationForest,0.502,0.492,1.4
+RobustZ (statistical),0.548,0.5,2.6
+OneClassSVM (boundary),0.383,0.412,3.2
+kNN (distance),0.301,0.318,3.4
+LOF (density),0.12,0.168,5.0
+PCA (reconstruction),0.138,0.15,5.4
