@@ -1,0 +1,5 @@
+,total_cost,holding,shortage,ordering,waste,stockouts,wasted_units,fill_rate_%
+Naive,29242.0,7808.0,9842.4,1065.9,10525.7,4013.0,5243.0,84.3
+MovingAverage,17987.7,6095.0,4242.3,2454.5,5195.9,1942.0,2419.0,93.5
+ML_service_target,16896.8,6705.8,5090.1,1470.1,3630.8,2353.0,1849.0,91.3
+ML_critical_ratio,20422.6,10846.4,2805.5,1865.8,4904.9,1422.0,2496.0,95.3
