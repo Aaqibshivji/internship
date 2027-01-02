@@ -33,3 +33,8 @@ promotion:
   min_margin: 0.01
   max_fairness_gap: 0.10
   max_latency_p95_ms: 50  
+
+
+ci:
+  min_f1: 0.65
+  max_fairness_gap: 0.20

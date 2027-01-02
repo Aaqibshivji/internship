@@ -1,0 +1,27 @@
+name: week6-ci
+on:
+  push:
+    paths: ["week6/**", ".github/workflows/week6-ci.yml"]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt prefect pyyaml pytest ruff httpx pip-audit
+      - run: ruff check .
+      - run: pytest tests/test_data.py
+      - run: python -m ci.evaluate_gate
+      - run: pytest tests/test_api.py
+      - run: pip-audit -r requirements-api.txt
+      - run: docker build -t mlforge-api .
+      - name: Staging smoke test
+        run: |
+          docker run -d -p 8000:8000 -e API_KEY=ci-only-key mlforge-api
+          curl --fail --retry 20 --retry-delay 3 --retry-all-errors http://localhost:8000/health

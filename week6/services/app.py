@@ -2,8 +2,8 @@ import json
 import logging
 import os
 import time
-import joblib
 
+import joblib
 import pandas as pd
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
