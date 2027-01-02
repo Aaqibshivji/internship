@@ -1,0 +1,35 @@
+data:
+  path: data/adult.csv
+  target: class
+  positive_label: ">50K"
+  test_size: 0.2
+  seed: 42
+
+features:
+  numeric: [age, education-num, capital-gain, capital-loss, hours-per-week]
+  categorical: [workclass, marital-status, occupation, relationship, race, sex, native-country]
+
+validation:
+  min_rows: 10000
+  max_missing_fraction: 0.10
+  age_range: [17, 100]
+  hours_range: [1, 99]
+
+model:
+  learning_rate: 0.1
+  max_iter: 200
+  max_depth: 6
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: mlforge
+  model_name: income-classifier
+
+fairness:
+  group_column: sex
+
+promotion:
+  metric: f1
+  min_margin: 0.01
+  max_fairness_gap: 0.10
+  max_latency_p95_ms: 50  
